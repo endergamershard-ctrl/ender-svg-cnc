@@ -1,0 +1,40 @@
+{
+  "profile_id": "ender-3-v3-se",
+  "machine": {
+    "name": "Ender 3 V3 SE",
+    "bed_width_mm": 220,
+    "bed_depth_mm": 220,
+    "margin_mm": 5,
+    "park_y_mm": 220
+  },
+  "pen": {
+    "offset_x_mm": 0,
+    "offset_y_mm": 0,
+    "work_z_mm": 0.1,
+    "travel_z_mm": 5.0,
+    "z_hop_mm": 2.0
+  },
+  "motion": {
+    "draw_feedrate_mm_min": 3000,
+    "travel_feedrate_mm_min": 6000,
+    "z_feedrate_mm_min": 3000
+  },
+  "svg": {
+    "tolerance_mm": 0.1,
+    "dpi": 96,
+    "dimensions_mm": null,
+    "fill_hatch": false,
+    "hatch_spacing_mm": 1.0,
+    "hatch_angle_deg": 0
+  },
+  "gcode": {
+    "circular_interpolation": false,
+    "disable_heaters": true,
+    "present_at_end": true,
+    "calibration_at_start": false
+  },
+  "printer": {
+    "port": "",
+    "baud": 0
+  }
+}

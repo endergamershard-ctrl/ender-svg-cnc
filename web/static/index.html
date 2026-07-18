@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#ffffff">
+  <title>Creality SVG CNC</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <div class="page">
+    <header>
+      <div>
+        <p class="eyebrow" id="machine-eyebrow">Creality</p>
+        <h1>Creality SVG CNC</h1>
+        <p class="subtitle">Pick your Creality printer, upload SVG or image, generate pen-plotter G-code, and send it over USB.</p>
+      </div>
+      <div class="header-actions">
+        <a class="btn secondary" href="/api/calibration.gcode" download>Calibration G-code</a>
+      </div>
+    </header>
+
+    <main class="layout">
+      <section class="panel upload-panel">
+        <h2>1. Upload</h2>
+        <div class="upload-row">
+          <div id="svg-dropzone" class="dropzone" tabindex="0">
+            <input id="svg-file-input" type="file" accept=".svg,image/svg+xml">
+            <div class="dropzone-inner">
+              <p class="drop-label">SVG</p>
+              <p class="drop-title">Drop vector file</p>
+              <p id="svg-file-name" class="file-name">No file selected</p>
+            </div>
+          </div>
+          <div id="image-dropzone" class="dropzone" tabindex="0">
+            <input id="image-file-input" type="file" accept="image/png,image/jpeg,image/gif,image/webp,image/bmp,image/tiff,image/avif,.png,.jpg,.jpeg,.gif,.webp,.bmp,.tif,.tiff,.avif">
+            <div class="dropzone-inner">
+              <p class="drop-label">Image</p>
+              <p class="drop-title">PNG, JPEG, GIF…</p>
+              <p id="image-file-name" class="file-name">No file selected</p>
+              <img id="image-thumb" class="image-thumb hidden" alt="Uploaded image preview">
+            </div>
+          </div>
+        </div>
+        <div id="image-trace-options" class="trace-options hidden">
+          <label>
+            Trace detail
+            <input type="range" id="trace-detail" min="1" max="10" step="1" value="4">
+          </label>
+          <label>
+            Min path size
+            <input type="range" id="trace-pathomit" min="0" max="20" step="1" value="8">
+          </label>
+          <label class="checkbox">
+            <input type="checkbox" id="trace-smooth">
+            Smooth curves
+          </label>
+        </div>
+        <p class="hint">SVG: use paths for best results. Images are auto-traced to lines for the bed preview and G-code.</p>
+      </section>
+
+      <section class="panel settings-panel">
+        <h2>2. Settings</h2>
+        <form id="settings-form" class="settings-grid">
+          <fieldset class="profile-fieldset">
+            <legend>Creality printer</legend>
+            <label>
+              Machine profile
+              <select id="profile-select">
+                <option value="">Loading profiles…</option>
+              </select>
+            </label>
+            <p class="field-hint" id="profile-bed-info">Select the printer you are using.</p>
+          </fieldset>
+
+          <fieldset>
+            <legend>Pen offset (mm)</legend>
+            <label>
+              Offset X
+              <input type="number" step="0.1" name="offset_x_mm" data-path="pen.offset_x_mm">
+            </label>
+            <label>
+              Offset Y
+              <input type="number" step="0.1" name="offset_y_mm" data-path="pen.offset_y_mm">
+            </label>
+            <p class="field-hint">Pen position = nozzle + offset. Calibrate if pen is not centered.</p>
+          </fieldset>
+
+          <fieldset>
+            <legend>Z heights (mm)</legend>
+            <label>
+              Work Z (draw)
+              <input type="number" step="0.01" min="0" name="work_z_mm" data-path="pen.work_z_mm">
+            </label>
+            <label>
+              Z-hop
+              <input type="number" step="0.1" min="0" name="z_hop_mm" data-path="pen.z_hop_mm">
+            </label>
+            <label>
+              Travel Z
+              <input type="number" step="0.1" min="0" name="travel_z_mm" data-path="pen.travel_z_mm">
+            </label>
+          </fieldset>
+
+          <fieldset>
+            <legend>Speed &amp; quality</legend>
+            <label>
+              Draw speed (mm/min)
+              <input type="number" step="100" min="100" name="draw_feedrate_mm_min" data-path="motion.draw_feedrate_mm_min">
+            </label>
+            <label>
+              Z speed (mm/min)
+              <input type="number" step="100" min="100" name="z_feedrate_mm_min" data-path="motion.z_feedrate_mm_min">
+            </label>
+            <label>
+              Curve tolerance (mm)
+              <input type="number" step="0.01" min="0.01" name="tolerance_mm" data-path="svg.tolerance_mm">
+            </label>
+            <label>
+              Hatch spacing (mm)
+              <input type="number" step="0.1" min="0.2" name="hatch_spacing_mm" data-path="svg.hatch_spacing_mm">
+            </label>
+          </fieldset>
+
+          <fieldset>
+            <legend>Options</legend>
+            <label class="checkbox">
+              <input type="checkbox" name="calibration_at_start" data-path="gcode.calibration_at_start">
+              Pen calibration mark at start
+            </label>
+            <p class="field-hint">When on, taps the pen at bed center before drawing so you can verify offset.</p>
+            <label class="checkbox">
+              <input type="checkbox" name="allow_out_of_bounds">
+              Allow moves outside bed margin
+            </label>
+            <label class="checkbox readonly-hint">
+              <input type="checkbox" checked disabled>
+              Hotend &amp; bed heating disabled (pen mode)
+            </label>
+            <label class="checkbox">
+              <input type="checkbox" name="present_at_end" data-path="gcode.present_at_end">
+              Park at end (X0, bed front)
+            </label>
+          </fieldset>
+        </form>
+
+        <div class="settings-actions">
+          <button type="button" id="save-settings" class="btn secondary">Save as default</button>
+          <button type="button" id="reset-settings" class="btn secondary">Reset</button>
+        </div>
+      </section>
+
+      <section class="panel preview-panel">
+        <h2>3. Prepare on bed</h2>
+        <div class="slicer-workspace">
+          <div class="slicer-viewport">
+            <div id="preview-canvas-wrap" class="preview-canvas-wrap">
+              <canvas id="bed-canvas"></canvas>
+              <p id="preview-placeholder" class="preview-placeholder">Upload an SVG to open the bed preview.</p>
+            </div>
+            <div class="viewport-toolbar">
+              <button type="button" class="btn tiny secondary" data-view="top">Top</button>
+              <button type="button" class="btn tiny secondary" data-view="front">Front</button>
+              <button type="button" class="btn tiny secondary" data-view="iso">Iso</button>
+              <button type="button" class="btn tiny secondary" data-view="reset">Reset view</button>
+            </div>
+            <div id="viewport-stats" class="viewport-stats hidden">
+              <span id="stat-fits" class="stat-badge">—</span>
+              <span id="stat-size">—</span>
+              <span id="stat-bounds">—</span>
+              <span id="stat-time">—</span>
+              <span id="stat-eta">—</span>
+            </div>
+          </div>
+
+          <aside id="layout-controls" class="slicer-sidebar hidden">
+            <div class="sidebar-section">
+              <h3>Arrange</h3>
+              <label class="checkbox">
+                <input type="checkbox" id="auto-scale" checked>
+                Auto-fit to bed
+              </label>
+              <div class="btn-row">
+                <button type="button" id="btn-center" class="btn tiny secondary">Center on bed</button>
+                <button type="button" id="btn-reset-layout" class="btn tiny secondary">Reset layout</button>
+              </div>
+            </div>
+
+            <div class="sidebar-section">
+              <h3>Scale</h3>
+              <label class="checkbox">
+                <input type="checkbox" id="uniform-scale" checked>
+                Uniform scale
+              </label>
+              <label id="scale-uniform-wrap">
+                Scale
+                <div class="slider-row">
+                  <input type="range" id="scale-slider" min="5" max="300" value="100" step="1">
+                  <input type="number" id="scale-input" min="5" max="300" value="100" step="1">
+                  <span class="unit">%</span>
+                </div>
+              </label>
+              <div id="scale-xy-wrap" class="hidden">
+                <label>
+                  Scale X
+                  <div class="slider-row">
+                    <input type="range" id="scale-x-slider" min="5" max="300" value="100" step="1">
+                    <input type="number" id="scale-x-input" min="5" max="300" value="100" step="1">
+                    <span class="unit">%</span>
+                  </div>
+                </label>
+                <label>
+                  Scale Y
+                  <div class="slider-row">
+                    <input type="range" id="scale-y-slider" min="5" max="300" value="100" step="1">
+                    <input type="number" id="scale-y-input" min="5" max="300" value="100" step="1">
+                    <span class="unit">%</span>
+                  </div>
+                </label>
+              </div>
+            </div>
+
+            <div class="sidebar-section">
+              <h3>Rotate &amp; move</h3>
+              <label>
+                Rotation
+                <div class="slider-row">
+                  <input type="range" id="rot-slider" min="-180" max="180" value="0" step="1">
+                  <input type="number" id="rot-input" min="-180" max="180" value="0" step="1">
+                  <span class="unit">°</span>
+                </div>
+              </label>
+              <div class="btn-row">
+                <button type="button" id="rot-m90" class="btn tiny secondary">−90°</button>
+                <button type="button" id="rot-p90" class="btn tiny secondary">+90°</button>
+                <button type="button" id="rot-180" class="btn tiny secondary">180°</button>
+              </div>
+              <label>
+                Position X
+                <div class="slider-row">
+                  <input type="range" id="pos-x-slider" min="-110" max="110" value="0" step="0.5">
+                  <input type="number" id="pos-x-input" min="-110" max="110" value="0" step="0.5">
+                  <span class="unit">mm</span>
+                </div>
+              </label>
+              <label>
+                Position Y
+                <div class="slider-row">
+                  <input type="range" id="pos-y-slider" min="-110" max="110" value="0" step="0.5">
+                  <input type="number" id="pos-y-input" min="-110" max="110" value="0" step="0.5">
+                  <span class="unit">mm</span>
+                </div>
+              </label>
+            </div>
+
+            <div class="sidebar-section">
+              <h3>Mirror</h3>
+              <label class="checkbox">
+                <input type="checkbox" id="mirror-x">
+                Mirror X (left ↔ right)
+              </label>
+              <label class="checkbox">
+                <input type="checkbox" id="mirror-y">
+                Mirror Y (front ↔ back)
+              </label>
+            </div>
+
+            <div class="sidebar-section">
+              <h3>SVG</h3>
+              <label class="checkbox">
+                <input type="checkbox" id="fill-hatch" data-path="svg.fill_hatch">
+                Fill shapes (hatch)
+              </label>
+              <p class="field-hint">Replaces solid fills with pen hatch lines. Works on filled shapes and closed outlines.</p>
+            </div>
+
+            <div class="sidebar-section">
+              <h3>View</h3>
+              <label class="checkbox">
+                <input type="checkbox" id="show-travel" checked>
+                Show travel moves
+              </label>
+              <label class="checkbox">
+                <input type="checkbox" id="show-margin" checked>
+                Show printable area
+              </label>
+              <label class="checkbox">
+                <input type="checkbox" id="show-bbox" checked>
+                Show bounding box
+              </label>
+            </div>
+
+            <p id="preview-info" class="field-hint sidebar-hint"></p>
+          </aside>
+        </div>
+      </section>
+
+      <section class="panel convert-panel">
+        <h2>4. Convert</h2>
+        <button id="convert-btn" class="btn primary" disabled>Generate G-code</button>
+        <div id="status" class="status" aria-live="polite"></div>
+        <pre id="preview" class="preview hidden"></pre>
+        <div class="convert-actions">
+          <a id="download-link" class="btn secondary hidden" download>Download .gcode</a>
+        </div>
+      </section>
+
+      <section class="panel printer-panel">
+        <h2>5. Send to printer (USB)</h2>
+        <div class="printer-row">
+          <label>
+            Serial port
+            <select id="port-select">
+              <option value="">Detecting ports…</option>
+            </select>
+          </label>
+          <label>
+            Baud
+            <select id="baud-input">
+              <option value="">Auto (OctoPrint)</option>
+              <option value="115200">115200 (stock firmware)</option>
+              <option value="150000">150000 (OctoPrint firmware)</option>
+              <option value="128000">128000</option>
+            </select>
+          </label>
+          <button type="button" id="refresh-ports" class="btn secondary">Refresh</button>
+        </div>
+        <p id="port-hint" class="field-hint"></p>
+        <div class="printer-actions">
+          <button type="button" id="connect-btn" class="btn secondary">Test connection</button>
+          <button id="send-btn" class="btn primary" disabled>Send to printer</button>
+          <button id="cancel-send-btn" class="btn secondary hidden">Cancel</button>
+        </div>
+        <div id="send-progress" class="progress-wrap hidden">
+          <div id="progress-bar" class="progress-bar"></div>
+        </div>
+        <div id="send-status" class="status" aria-live="polite"></div>
+      </section>
+    </main>
+  </div>
+  <script src="/static/imagetracer.js"></script>
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "/static/vendor/three/three.module.js",
+      "three/addons/": "/static/vendor/three/"
+    }
+  }
+  </script>
+  <script type="module" src="/static/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,45 @@
+{
+  "profiles": [
+    {"id": "ender-2", "name": "Ender 2", "family": "Ender", "bed_width_mm": 165, "bed_depth_mm": 165},
+    {"id": "ender-2-pro", "name": "Ender 2 Pro", "family": "Ender", "bed_width_mm": 165, "bed_depth_mm": 165},
+    {"id": "ender-3", "name": "Ender 3", "family": "Ender", "bed_width_mm": 220, "bed_depth_mm": 220},
+    {"id": "ender-3-pro", "name": "Ender 3 Pro", "family": "Ender", "bed_width_mm": 220, "bed_depth_mm": 220},
+    {"id": "ender-3-v2", "name": "Ender 3 V2", "family": "Ender", "bed_width_mm": 220, "bed_depth_mm": 220},
+    {"id": "ender-3-neo", "name": "Ender 3 Neo", "family": "Ender", "bed_width_mm": 220, "bed_depth_mm": 220},
+    {"id": "ender-3-v2-neo", "name": "Ender 3 V2 Neo", "family": "Ender", "bed_width_mm": 220, "bed_depth_mm": 220},
+    {"id": "ender-3-s1", "name": "Ender 3 S1", "family": "Ender", "bed_width_mm": 220, "bed_depth_mm": 220},
+    {"id": "ender-3-s1-pro", "name": "Ender 3 S1 Pro", "family": "Ender", "bed_width_mm": 220, "bed_depth_mm": 220},
+    {"id": "ender-3-s1-plus", "name": "Ender 3 S1 Plus", "family": "Ender", "bed_width_mm": 300, "bed_depth_mm": 300},
+    {"id": "ender-3-max", "name": "Ender 3 Max", "family": "Ender", "bed_width_mm": 300, "bed_depth_mm": 300},
+    {"id": "ender-3-plus", "name": "Ender 3 Plus", "family": "Ender", "bed_width_mm": 300, "bed_depth_mm": 300},
+    {"id": "ender-3-v3-se", "name": "Ender 3 V3 SE", "family": "Ender", "bed_width_mm": 220, "bed_depth_mm": 220},
+    {"id": "ender-3-v3-ke", "name": "Ender 3 V3 KE", "family": "Ender", "bed_width_mm": 220, "bed_depth_mm": 220},
+    {"id": "ender-3-v3-plus", "name": "Ender 3 V3 Plus", "family": "Ender", "bed_width_mm": 300, "bed_depth_mm": 300},
+    {"id": "ender-5", "name": "Ender 5", "family": "Ender", "bed_width_mm": 220, "bed_depth_mm": 220},
+    {"id": "ender-5-plus", "name": "Ender 5 Plus", "family": "Ender", "bed_width_mm": 350, "bed_depth_mm": 350},
+    {"id": "ender-5-s1", "name": "Ender 5 S1", "family": "Ender", "bed_width_mm": 220, "bed_depth_mm": 220},
+    {"id": "ender-5-max", "name": "Ender 5 Max", "family": "Ender", "bed_width_mm": 400, "bed_depth_mm": 400},
+    {"id": "ender-6", "name": "Ender 6", "family": "Ender", "bed_width_mm": 250, "bed_depth_mm": 250},
+    {"id": "ender-7", "name": "Ender 7", "family": "Ender", "bed_width_mm": 250, "bed_depth_mm": 250},
+
+    {"id": "cr-10", "name": "CR-10", "family": "CR", "bed_width_mm": 300, "bed_depth_mm": 300},
+    {"id": "cr-10-mini", "name": "CR-10 Mini", "family": "CR", "bed_width_mm": 300, "bed_depth_mm": 220},
+    {"id": "cr-10-s4", "name": "CR-10 S4", "family": "CR", "bed_width_mm": 400, "bed_depth_mm": 400},
+    {"id": "cr-10-s5", "name": "CR-10 S5", "family": "CR", "bed_width_mm": 500, "bed_depth_mm": 500},
+    {"id": "cr-10-smart-pro", "name": "CR-10 Smart Pro", "family": "CR", "bed_width_mm": 300, "bed_depth_mm": 300},
+    {"id": "cr-6-se", "name": "CR-6 SE", "family": "CR", "bed_width_mm": 235, "bed_depth_mm": 235},
+    {"id": "cr-6-max", "name": "CR-6 Max", "family": "CR", "bed_width_mm": 400, "bed_depth_mm": 400},
+    {"id": "cr-200b", "name": "CR-200B", "family": "CR", "bed_width_mm": 200, "bed_depth_mm": 200},
+    {"id": "cr-m4", "name": "CR-M4", "family": "CR", "bed_width_mm": 450, "bed_depth_mm": 450},
+
+    {"id": "k1", "name": "K1", "family": "K", "bed_width_mm": 220, "bed_depth_mm": 220},
+    {"id": "k1-max", "name": "K1 Max", "family": "K", "bed_width_mm": 300, "bed_depth_mm": 300},
+    {"id": "k1c", "name": "K1C", "family": "K", "bed_width_mm": 220, "bed_depth_mm": 220},
+    {"id": "k2-plus", "name": "K2 Plus", "family": "K", "bed_width_mm": 350, "bed_depth_mm": 350},
+
+    {"id": "sermoon-v1", "name": "Sermoon V1", "family": "Sermoon", "bed_width_mm": 175, "bed_depth_mm": 175},
+    {"id": "sermoon-v1-pro", "name": "Sermoon V1 Pro", "family": "Sermoon", "bed_width_mm": 175, "bed_depth_mm": 175},
+    {"id": "sermoon-d3", "name": "Sermoon D3", "family": "Sermoon", "bed_width_mm": 280, "bed_depth_mm": 260},
+    {"id": "sermoon-d3-pro", "name": "Sermoon D3 Pro", "family": "Sermoon", "bed_width_mm": 300, "bed_depth_mm": 250}
+  ]
+}

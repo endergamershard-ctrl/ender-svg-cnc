@@ -1,0 +1,38 @@
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+.venv/
+venv/
+.env
+.env.*
+
+# Generated G-code (keep examples)
+*.gcode
+!examples/*.gcode
+.calibration-offset.gcode
+svg2cnc-*/
+
+# User / local state
+settings/user-pen.json
+dist/
+build/
+*.spec.bak
+*.egg-info/
+.eggs/
+
+# Installer downloads / caches
+.bin-cache/
+.cache/
+*.zip
+
+# OS junk
+.DS_Store
+Thumbs.db
+Desktop.ini

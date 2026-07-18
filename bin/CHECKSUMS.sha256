@@ -1,0 +1,7 @@
+# Official sameer/svg2gcode CLI v0.0.14 release archives
+438b87dc2dc5b2785a70b2ef974448ce08cfe3d27a8a1a3d0f540e98031d9daa  svg2gcode_cli-v0.0.14_x86_64-unknown-linux-musl.zip
+8436524dd9c971d48d3a12ff17e80ed68981dd15948ce30ac1d3710ca592294a  svg2gcode_cli-v0.0.14_x86_64-pc-windows-gnu.zip
+
+# Bundled binaries after extraction (content hashes)
+483ab6ebfb9e75ff406dbd7fa31d2aa4f74d3586ebb724ce6d924ab49a7aa3c1  svg2gcode
+a48a24208764e5d334f9d4ce93791022d583cb1023be5dc5fd57fe7cd2510e37  svg2gcode.exe

@@ -1,0 +1,49 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ender-svg-cnc"
+version = "0.1.0"
+description = "SVG/image to pen-plotter G-code for Creality printers with USB streaming"
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.10"
+authors = [
+  { name = "endergamershard-ctrl" },
+]
+keywords = ["cnc", "gcode", "svg", "pen-plotter", "creality", "ender"]
+classifiers = [
+  "License :: OSI Approved :: MIT License",
+  "Programming Language :: Python :: 3",
+  "Operating System :: POSIX :: Linux",
+  "Operating System :: Microsoft :: Windows",
+]
+dependencies = [
+  "pyserial>=3.5,<4",
+]
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=8.0",
+  "pyinstaller>=6.0",
+]
+
+[project.scripts]
+ender-svg-cnc = "lib.launcher:main"
+
+[project.urls]
+Homepage = "https://github.com/endergamershard-ctrl/ender-svg-cnc"
+Repository = "https://github.com/endergamershard-ctrl/ender-svg-cnc"
+Issues = "https://github.com/endergamershard-ctrl/ender-svg-cnc/issues"
+
+[tool.setuptools.packages.find]
+include = ["lib*", "web*"]
+
+[tool.setuptools.package-data]
+web = ["static/**/*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+addopts = "-q"
